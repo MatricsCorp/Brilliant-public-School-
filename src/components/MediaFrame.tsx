@@ -53,7 +53,7 @@ export function MediaFrame({
       decoding={priority ? 'sync' : 'async'}
       referrerPolicy="no-referrer"
       onError={() => setErrored(true)}
-      className={`h-full w-full ${fitClass} ${focalClass} ${imgClassName}`}
+      className={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.035] ${fitClass} ${focalClass} ${imgClassName}`}
     />
   );
 

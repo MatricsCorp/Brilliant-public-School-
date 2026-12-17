@@ -3,6 +3,7 @@ import { Calendar, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { AdmissionEnquiryForm } from '../components/AdmissionEnquiryForm';
 import { MediaFrame } from '../components/MediaFrame';
 import type { AppRoute } from '../components/Header';
+import { PageHero } from '../components/PageHero';
 import { SCHOOL_CONFIG } from '../config/schoolConfig';
 import { NEWS_AND_EVENTS } from '../data/demoPortalData';
 import { MEDIA_ASSETS } from '../data/mediaAssets';
@@ -21,20 +22,11 @@ export function AdmissionsAndInfoPages({ route, onNavigate }: AdmissionsAndInfoP
   if (route === '/news-events') {
     return (
       <div>
-        <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
-              School Chronicle
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
-              News & Campus Events
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-stone-600">
-              Verified public events and community milestones documented by Brilliant Public
-              School, Bhathagaon (Kosir).
-            </p>
-          </div>
-        </section>
+        <PageHero
+          kicker="School Chronicle"
+          title="News & Campus Events"
+          subtitle="Verified public events and community milestones documented by Brilliant Public School, Bhathagaon (Kosir)."
+        />
 
         <section className="mx-auto max-w-5xl space-y-8 px-4 py-14 sm:px-6 lg:px-8">
           {NEWS_AND_EVENTS.map((ev) => {
@@ -92,20 +84,21 @@ export function AdmissionsAndInfoPages({ route, onNavigate }: AdmissionsAndInfoP
 
     return (
       <div>
-        <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
+        <section className="architectural-hero-bg border-b border-white/10 py-14 text-white sm:py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
+            <p className="hero-enter-1 text-xs font-semibold tracking-widest text-[#E0B85C] uppercase">
               Official Bulletin
             </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
+            <h1 className="hero-enter-2 mt-3 font-serif text-4xl font-bold text-white sm:text-5xl">
               Notices & Announcements
             </h1>
-            <p className="mt-4 max-w-2xl text-base text-stone-600">
+            <div className="hero-rule-animate mt-4 h-[2px] w-20 bg-[#C89B3C]" aria-hidden="true" />
+            <p className="hero-enter-3 mt-4 max-w-2xl text-base text-stone-200">
               Announcements published via the Management Portal appear here automatically. Sample
               notices are clearly labeled until live notices are published by the school office.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-1.5 border border-stone-200 bg-[#FAF9F6] p-1.5 w-fit">
+            <div className="hero-enter-4 mt-7 flex w-fit flex-wrap gap-1.5 border border-white/15 bg-[#081B24]/85 p-1.5">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -113,8 +106,8 @@ export function AdmissionsAndInfoPages({ route, onNavigate }: AdmissionsAndInfoP
                   onClick={() => setNoticeFilter(cat)}
                   className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     noticeFilter === cat
-                      ? 'bg-[#134E5E] text-white'
-                      : 'text-stone-700 hover:bg-white'
+                      ? 'bg-[#C89B3C] font-semibold text-[#081B24]'
+                      : 'text-stone-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {cat}
@@ -154,21 +147,11 @@ export function AdmissionsAndInfoPages({ route, onNavigate }: AdmissionsAndInfoP
   if (route === '/admissions') {
     return (
       <div>
-        <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
-              Admissions
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
-              Admissions at Brilliant Public School, Kosir
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-stone-600">
-              Nursery admissions are verified on campus signage. Contact the Bhathagaon school
-              office at +91 88899 94349 for exact class availability, age criteria, and fee
-              schedules.
-            </p>
-          </div>
-        </section>
+        <PageHero
+          kicker="Admissions"
+          title="Admissions at Brilliant Public School, Kosir"
+          subtitle="Nursery admissions are verified on campus signage. Contact the Bhathagaon school office at +91 88899 94349 for exact class availability, age criteria, and fee schedules."
+        />
 
         <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-3">
@@ -227,20 +210,11 @@ export function AdmissionsAndInfoPages({ route, onNavigate }: AdmissionsAndInfoP
   if (route === '/admission-enquiry') {
     return (
       <div>
-        <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
-              Enquiry Desk
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
-              Admission Enquiry Form
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-stone-600">
-              Submit student details below to preview our digital admissions workflow. Entries
-              appear inside the Management Portal’s Admissions Inbox on this device.
-            </p>
-          </div>
-        </section>
+        <PageHero
+          kicker="Enquiry Desk"
+          title="Admission Enquiry Form"
+          subtitle="Submit student details below to preview our digital admissions workflow. Entries appear inside the Management Portal’s Admissions Inbox on this device."
+        />
 
         <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
           <AdmissionEnquiryForm />
@@ -252,20 +226,11 @@ export function AdmissionsAndInfoPages({ route, onNavigate }: AdmissionsAndInfoP
   // Default: /contact
   return (
     <div>
-      <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
-            Contact Us
-          </p>
-          <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
-            Campus Location & Office Contact
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-stone-600">
-            Reach Brilliant Public School at Bhathagaon, Kosir in District Sarangarh-Bilaigarh,
-            Chhattisgarh.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        kicker="Contact Us"
+        title="Campus Location & Office Contact"
+        subtitle="Reach Brilliant Public School at Bhathagaon, Kosir in District Sarangarh-Bilaigarh, Chhattisgarh."
+      />
 
       <section className="mx-auto grid max-w-5xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="space-y-6 lg:col-span-5">

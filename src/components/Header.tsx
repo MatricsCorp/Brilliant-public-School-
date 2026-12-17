@@ -79,8 +79,24 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      if (!progressBarRef.current) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      progressBarRef.current.style.transform = `scaleX(${progress})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenDropdown(null);
@@ -92,13 +108,18 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
         setOpenDropdown(null);
       }
     };
+
+    updateProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('keydown', onKey);
     document.addEventListener('mousedown', onOutside);
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('mousedown', onOutside);
     };
-  }, []);
+  }, [currentRoute]);
 
   const handleLinkClick = (route: AppRoute) => {
     onNavigate(route);
@@ -107,7 +128,13 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur-sm">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-stone-200/90 bg-white/95 backdrop-blur-md">
+      <div
+        ref={progressBarRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#C89B3C]"
+        style={{ transform: 'scaleX(0)' }}
+      />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line institutional brand mark */}
         <a

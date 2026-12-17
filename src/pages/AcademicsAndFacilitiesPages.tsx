@@ -1,6 +1,7 @@
 import { Bus, CheckCircle2 } from 'lucide-react';
 import { MediaFrame } from '../components/MediaFrame';
 import type { AppRoute } from '../components/Header';
+import { PageHero } from '../components/PageHero';
 import { SCHOOL_CONFIG } from '../config/schoolConfig';
 import { DEMO_TIMETABLE } from '../data/demoPortalData';
 import { MEDIA_ASSETS } from '../data/mediaAssets';
@@ -19,21 +20,11 @@ export function AcademicsAndFacilitiesPages({
   if (route === '/curriculum') {
     return (
       <div>
-        <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
-              Curriculum Framework
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
-              Structured Subject Progression & Daily Timetable
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-stone-600">
-              Nursery admissions are confirmed at the Bhathagaon campus. Exact upper-grade
-              affiliation details (CGBSE / CBSE) and subject streams await confirmation from school
-              management.
-            </p>
-          </div>
-        </section>
+        <PageHero
+          kicker="Curriculum Framework"
+          title="Structured Subject Progression & Daily Timetable"
+          subtitle="Nursery admissions are confirmed at the Bhathagaon campus. Exact upper-grade affiliation details (CGBSE / CBSE) and subject streams await confirmation from school management."
+        />
 
         <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-3">
@@ -130,20 +121,11 @@ export function AcademicsAndFacilitiesPages({
 
     return (
       <div>
-        <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
-              Infrastructure & Student Services
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
-              Facilities & School Transport
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-stone-600">
-              Verified transport capability combined with transparent facility slots awaiting
-              verified on-campus photographs from school management.
-            </p>
-          </div>
-        </section>
+        <PageHero
+          kicker="Infrastructure & Student Services"
+          title="Facilities & School Transport"
+          subtitle="Verified transport capability combined with transparent facility slots awaiting verified on-campus photographs from school management."
+        />
 
         <section className="mx-auto max-w-5xl space-y-10 px-4 py-14 sm:px-6 lg:px-8">
           {/* Verified Bus Transport */}
@@ -231,21 +213,15 @@ export function AcademicsAndFacilitiesPages({
 
     return (
       <div>
-        <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
-              {isSports ? 'Co-Curricular & Athletics' : 'Student Experience'}
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
-              {isSports ? 'Sports, Cultural & Co-Curricular Activities' : 'Campus Life at Kosir'}
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-stone-600">
-              {isSports
-                ? 'Cultural stage performances, annual winter excursions, and physical training form an active part of school life alongside classroom academics.'
-                : 'From disciplined morning assemblies to joyful Annual Functions and national day celebrations, student life balances routine with creative expression.'}
-            </p>
-          </div>
-        </section>
+        <PageHero
+          kicker={isSports ? 'Co-Curricular & Athletics' : 'Student Experience'}
+          title={isSports ? 'Sports, Cultural & Co-Curricular Activities' : 'Campus Life at Kosir'}
+          subtitle={
+            isSports
+              ? 'Cultural stage performances, annual winter excursions, and physical training form an active part of school life alongside classroom academics.'
+              : 'From disciplined morning assemblies to joyful Annual Functions and national day celebrations, student life balances routine with creative expression.'
+          }
+        />
 
         <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-2">
@@ -314,20 +290,11 @@ export function AcademicsAndFacilitiesPages({
   const classroomReq = assetById('req-classroom-learning');
   return (
     <div>
-      <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
-            Academics
-          </p>
-          <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
-            Academic Approach & Teaching Standards
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-stone-600">
-            Grounded in the institutional motto “{SCHOOL_CONFIG.motto}”, classroom instruction
-            focuses on daily guided practice, clear fundamentals, and individual student support.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        kicker="Academics"
+        title="Academic Approach & Teaching Standards"
+        subtitle={`Grounded in the institutional motto “${SCHOOL_CONFIG.motto}”, classroom instruction focuses on daily guided practice, clear fundamentals, and individual student support.`}
+      />
 
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
 import { MediaFrame } from '../components/MediaFrame';
+import { Reveal } from '../components/MotionReveal';
+import { SCHOOL_CONFIG } from '../config/schoolConfig';
 import {
   MEDIA_ASSETS,
   MEDIA_CATEGORY_LABELS,
@@ -54,34 +56,35 @@ export function GalleryPage() {
 
   return (
     <div>
-      <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
+      <section className="architectural-hero-bg border-b border-white/10 py-14 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">
+          <p className="hero-enter-1 text-xs font-semibold tracking-widest text-[#E0B85C] uppercase">
             Authentic Visual Archive
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A]">
+          <h1 className="hero-enter-2 mt-3 font-serif text-4xl font-bold text-white sm:text-5xl">
             Photo Gallery & Media Verification Registry
           </h1>
-          <p className="mt-4 max-w-3xl text-base text-stone-600">
-            Every photograph displayed below is sourced and verified exclusively from Brilliant
-            Public School, Kosir’s official web and YouTube channels. Unverified campus rooms
+          <div className="hero-rule-animate mt-4 h-[2px] w-20 bg-[#C89B3C]" aria-hidden="true" />
+          <p className="hero-enter-3 mt-4 max-w-3xl text-base text-stone-200">
+            Every photograph displayed below is sourced and verified exclusively from{' '}
+            {SCHOOL_CONFIG.fullTitle}’s official web and YouTube channels. Unverified campus rooms
             show honest architectural placeholders until management supplies authentic photos.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-6 text-xs text-stone-600">
+          <div className="hero-enter-4 mt-6 flex flex-wrap items-center gap-6 text-xs text-stone-300">
             <span>
-              <strong className="font-mono tabular-nums text-stone-900">{readiness.verified}</strong>{' '}
+              <strong className="font-mono tabular-nums text-white">{readiness.verified}</strong>{' '}
               Verified Institutional Assets
             </span>
             <span aria-hidden="true">·</span>
             <span>
-              <strong className="font-mono tabular-nums text-amber-800">{readiness.required}</strong>{' '}
+              <strong className="font-mono tabular-nums text-[#E0B85C]">{readiness.required}</strong>{' '}
               Additional Photo Categories Requested from Management
             </span>
           </div>
 
           {/* Interactive Filter Controls */}
-          <div className="mt-8 flex flex-wrap gap-1.5 border border-stone-200 bg-[#FAF9F6] p-1.5">
+          <div className="hero-enter-4 mt-8 flex flex-wrap gap-1.5 border border-white/15 bg-[#081B24]/85 p-1.5">
             {FILTER_TABS.map((tab) => (
               <button
                 key={tab.key}
@@ -89,8 +92,8 @@ export function GalleryPage() {
                 onClick={() => setFilter(tab.key)}
                 className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   filter === tab.key
-                    ? 'bg-[#134E5E] text-white'
-                    : 'text-stone-700 hover:bg-white hover:text-stone-900'
+                    ? 'bg-[#C89B3C] font-semibold text-[#081B24]'
+                    : 'text-stone-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -103,14 +106,15 @@ export function GalleryPage() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((asset, idx) => (
-            <article key={asset.id} className="flex flex-col border border-stone-200 bg-white">
-              <MediaFrame
-                asset={asset}
-                priority={idx < 6}
-                className="aspect-[16/10] w-full"
-                imgClassName={asset.aspectRatio === '1:1' ? 'object-contain bg-white p-4' : ''}
-                onClick={asset.localPath ? () => setLightboxAsset(asset) : undefined}
-              />
+            <Reveal key={asset.id} delayMs={Math.min(idx, 5) * 45}>
+              <article className="editorial-card-lift flex h-full flex-col border border-stone-200 bg-white">
+                <MediaFrame
+                  asset={asset}
+                  priority={idx < 6}
+                  className="aspect-[16/10] w-full"
+                  imgClassName={asset.aspectRatio === '1:1' ? 'object-contain bg-white p-4' : ''}
+                  onClick={asset.localPath ? () => setLightboxAsset(asset) : undefined}
+                />
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
                   <div className="flex items-center gap-2 text-xs text-stone-500">
@@ -146,7 +150,8 @@ export function GalleryPage() {
                   </div>
                 )}
               </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>

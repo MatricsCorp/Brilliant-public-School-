@@ -1,6 +1,8 @@
 import { CheckCircle2, Clock } from 'lucide-react';
 import { MediaFrame } from '../components/MediaFrame';
 import type { AppRoute } from '../components/Header';
+import { Reveal } from '../components/MotionReveal';
+import { PageHero } from '../components/PageHero';
 import { SCHOOL_CONFIG } from '../config/schoolConfig';
 import { MEDIA_ASSETS } from '../data/mediaAssets';
 
@@ -9,37 +11,13 @@ interface AboutPagesProps {
   onNavigate: (route: AppRoute) => void;
 }
 
-function PageHeader({
-  kicker,
-  title,
-  subtitle,
-}: {
-  kicker: string;
-  title: string;
-  subtitle: string;
-}) {
-  return (
-    <section className="border-b border-stone-200 bg-white py-14 sm:py-16">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <p className="text-xs font-semibold tracking-widest text-[#134E5E] uppercase">{kicker}</p>
-        <h1 className="mt-3 font-serif text-4xl font-bold text-[#0F2D3A] sm:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg">
-          {subtitle}
-        </p>
-      </div>
-    </section>
-  );
-}
-
 export function AboutPages({ route, onNavigate }: AboutPagesProps) {
   const assetById = (id: string) => MEDIA_ASSETS.find((a) => a.id === id)!;
 
   if (route === '/vision-mission') {
     return (
       <div>
-        <PageHeader
+        <PageHero
           kicker="Guiding Purpose"
           title="Vision, Mission & Educational Motto"
           subtitle="Guided by the published institutional motto — “Practice is Better than Percepts” — Brilliant Public School, Kosir focuses on steady character, daily habit, and practical learning."
@@ -58,28 +36,32 @@ export function AboutPages({ route, onNavigate }: AboutPagesProps) {
           </div>
 
           <div className="mt-12 grid gap-10 md:grid-cols-2">
-            <div className="border border-stone-200 bg-white p-8">
-              <p className="font-mono text-xs font-semibold text-[#134E5E]">01 · VISION</p>
-              <h2 className="mt-2 font-serif text-2xl font-bold text-stone-900">
-                Accessible Quality Schooling in Sarangarh-Bilaigarh
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                To nurture disciplined, curious, and confident young learners in Bhathagaon, Kosir,
-                and surrounding villages by making consistent English-medium education accessible
-                close to home.
-              </p>
-            </div>
+            <Reveal>
+              <div className="editorial-card-lift h-full border border-stone-200 bg-white p-8">
+                <p className="font-mono text-xs font-semibold text-[#134E5E]">01 · VISION</p>
+                <h2 className="mt-2 font-serif text-2xl font-bold text-stone-900">
+                  Accessible Quality Schooling in Sarangarh-Bilaigarh
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                  To nurture disciplined, curious, and confident young learners in Bhathagaon, Kosir,
+                  and surrounding villages by making consistent English-medium education accessible
+                  close to home.
+                </p>
+              </div>
+            </Reveal>
 
-            <div className="border border-stone-200 bg-white p-8">
-              <p className="font-mono text-xs font-semibold text-[#134E5E]">02 · MISSION</p>
-              <h2 className="mt-2 font-serif text-2xl font-bold text-stone-900">
-                Consistent Daily Practice & Community Values
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                To pair foundational academics with structured daily routines, moral assemblies,
-                cultural expression, and attentive teacher-parent communication.
-              </p>
-            </div>
+            <Reveal delayMs={80}>
+              <div className="editorial-card-lift h-full border border-stone-200 bg-white p-8">
+                <p className="font-mono text-xs font-semibold text-[#134E5E]">02 · MISSION</p>
+                <h2 className="mt-2 font-serif text-2xl font-bold text-stone-900">
+                  Consistent Daily Practice & Community Values
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                  To pair foundational academics with structured daily routines, moral assemblies,
+                  cultural expression, and attentive teacher-parent communication.
+                </p>
+              </div>
+            </Reveal>
           </div>
 
           <div className="mt-10 border border-stone-200 bg-[#F3F1EC] p-6 text-sm text-stone-700">
@@ -96,7 +78,7 @@ export function AboutPages({ route, onNavigate }: AboutPagesProps) {
     const placeholderPortrait = assetById('req-faculty-leadership');
     return (
       <div>
-        <PageHeader
+        <PageHero
           kicker="Academic Leadership"
           title="Principal’s Message"
           subtitle="A dedicated space for the Principal of Brilliant Public School, Bhathagaon (Kosir) to address students, parents, and educators."
@@ -149,7 +131,7 @@ export function AboutPages({ route, onNavigate }: AboutPagesProps) {
     const directorPhoto = assetById('bps-director-address');
     return (
       <div>
-        <PageHeader
+        <PageHero
           kicker="School Leadership"
           title="Management’s Message"
           subtitle="Leadership vision and community stewardship for Brilliant Public School, Bhathagaon, Kosir."
@@ -207,7 +189,7 @@ export function AboutPages({ route, onNavigate }: AboutPagesProps) {
   const assemblyBanner = assetById('bps-morning-assembly');
   return (
     <div>
-      <PageHeader
+      <PageHero
         kicker="Institutional Profile"
         title="About Brilliant Public School, Kosir"
         subtitle="Serving Bhathagaon, Kosir, and District Sarangarh-Bilaigarh (PIN 496445), Chhattisgarh."

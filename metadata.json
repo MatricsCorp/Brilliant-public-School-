@@ -1,0 +1,6 @@
+{
+  "name": "Brilliant Public School, Kosir",
+  "description": "Digital campus platform and school management demonstration for Brilliant Public School, Bhathagaon, Kosir, Sarangarh-Bilaigarh, Chhattisgarh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

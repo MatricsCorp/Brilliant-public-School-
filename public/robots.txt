@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brilliantpublicschool.co.in/sitemap.xml
